@@ -1,0 +1,37 @@
+### Variables
+@baseUrl = "http://localhost:3000"
+@apiUrl = {{baseUrl}}/api
+
+### ==========================================================
+### HEALTH CHECK
+### ==========================================================
+
+### Rura raiz y health check
+#GET {{{baseUrl}}}/health
+
+### Info de API
+#GET http://localhost:3000/api/cursos/programacion
+
+### ==========================================================
+GET {{apiUrl}} /cursos/programaciona
+
+### ==========================================================
+
+POST {{apiUrl}}/cursos/programacion
+Content-Type: application/json
+{
+    "titulo": "React desde zero",
+    "lenguaje": "javascript",
+    "nivel": "basico",
+    "description": "Aprende React paso a paso"
+}
+
+POST {{apiUrl}}/cursos/programacion
+Content-Type: application/json
+{
+    "titulo": "React desde zero",
+    "lenguaje": "javascript",
+    "nivel": "basico",
+    "description": "Aprende React paso a paso"
+}
+
