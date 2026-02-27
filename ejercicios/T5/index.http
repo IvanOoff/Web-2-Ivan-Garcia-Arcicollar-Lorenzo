@@ -1,0 +1,55 @@
+### Crear una película
+POST http://localhost:3000/api/movies
+Content-Type: application/json
+
+{
+  "title": "Matrix",
+  "director": "Wachowski",
+  "year": 2000,
+  "genre": "Accion"
+}
+
+### Listar todas las películas
+GET http://localhost:3000/api/movies
+
+### Obtener una película por ID
+GET http://localhost:3000/api/movies/69a20191a2040d6dc3e5124a
+
+### Alquilar una película
+PATCH http://localhost:3000/api/movies/69a20191a2040d6dc3e5124a/rent
+
+### Devolver una película
+PATCH http://localhost:3000/api/movies/69a20191a2040d6dc3e5124a/return
+
+### Top 5 más alquiladas
+GET http://localhost:3000/api/movies/stats/top
+
+### Subir carátula a una película
+PATCH http://localhost:3000/api/movies/69a20191a2040d6dc3e5124a/cover
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="cover"; filename="gatitos.jpg"
+Content-Type: image/jpeg
+
+< C:/Users/Ivansito/Downloads/gatitos.jpg
+--boundary--
+
+### Obtener carátula de una película
+GET http://localhost:3000/api/movies/69a20191a2040d6dc3e5124a/cover
+
+### Listar películas con paginación
+GET http://localhost:3000/api/movies?page=1&limit=2
+
+### Buscar películas por título
+GET http://localhost:3000/api/movies?search=Matrix
+
+### Listar películas disponibles
+GET http://localhost:3000/api/movies/available
+
+### Valorar una película
+PATCH http://localhost:3000/api/movies/69a20191a2040d6dc3e5124a/rate
+Content-Type: application/json
+{
+  "rating": 4
+}
